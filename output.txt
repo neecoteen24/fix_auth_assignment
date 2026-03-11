@@ -1,0 +1,38 @@
+=== TASK 1: POST /auth/login ===
+Status: 200
+Response: {
+  "message": "OTP sent",
+  "loginSessionId": "o78wvi7"
+}
+Server Log: [OTP] Session o78wvi7 generated, OTP: 731423
+
+=== TASK 2: POST /auth/verify-otp ===
+Status: 200
+Response: {
+  "message": "OTP verified",
+  "sessionId": "o78wvi7"
+}
+Set-Cookie: ["session_token=o78wvi7; Max-Age=900; Path=/; Expires=Wed, 11 Mar 2026 18:28:32 GMT; HttpOnly"]
+Cookie: session_token=o78wvi7
+
+=== TASK 3: POST /auth/token ===
+Status: 200
+Response: {
+  "access_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6Im1vbmRhbGFudXJhZzE2QGdtYWlsLmNvbSIsInNlc3Npb25JZCI6Im83OHd2aTciLCJpYXQiOjE3NzMyNTI4MTIsImV4cCI6MTc3MzI1MzcxMn0.gz9LaLpATNTmFjcK8i1I5DgWtkLBPzN9f9mdsfexKRg",
+  "expires_in": 900
+}
+
+=== TASK 4: GET /protected ===
+Status: 200
+Response: {
+  "message": "Access granted",
+  "user": {
+    "email": "mondalanurag16@gmail.com",
+    "sessionId": "o78wvi7",
+    "iat": 1773252812,
+    "exp": 1773253712
+  },
+  "success_flag": "FLAG-bW9uZGFsYW51cmFnMTZAZ21haWwuY29tX0NPTVBMRVRFRF9BU1NJR05NRU5U"
+}
+
+=== ALL 4 TASKS PASSED ===
